@@ -44,7 +44,10 @@ router.put("/:id", (req, res) => {
       .json({ error: "name and email must be non-empty strings" });
   }
 
-  const user = store.updateUser(id, { name, email });
+  const user = store.updateUser(id, {
+    name: name.trim(),
+    email: email.trim(),
+  });
   if (!user) {
     return res.status(404).json({ error: "User not found" });
   }
